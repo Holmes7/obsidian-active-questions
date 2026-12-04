@@ -43,6 +43,11 @@ describe("dailyNotePath", () => {
     expect(dailyNotePath("daily-notes/", momentLib("2026-12-05"), "YYYY-MM-DD")).toBe("daily-notes/2026-12-05.md");
     expect(dailyNotePath("", momentLib("2026-12-05"), "YYYY-MM-DD")).toBe("2026-12-05.md");
   });
+
+  it("normalizes the folder the user typed", () => {
+    expect(dailyNotePath("daily-notes\\", momentLib("2026-12-05"), "YYYY-MM-DD")).toBe("daily-notes/2026-12-05.md");
+    expect(dailyNotePath("/daily-notes//", momentLib("2026-12-05"), "YYYY-MM-DD")).toBe("daily-notes/2026-12-05.md");
+  });
 });
 
 describe("resolveBlockDate", () => {

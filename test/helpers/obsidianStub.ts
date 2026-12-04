@@ -8,6 +8,11 @@ import moment from "moment";
 
 export { moment };
 
+/** Same cleanup the real API does: one style of slash, no loose ends. */
+export function normalizePath(path: string): string {
+  return path.replace(/([\\/])+/g, "/").replace(/(^\/|\/$)/g, "");
+}
+
 export class TFile {
   public path = "";
 }

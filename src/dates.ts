@@ -1,6 +1,6 @@
 import type { Moment } from "moment";
 import type MomentLib from "moment";
-import { moment } from "obsidian";
+import { moment, normalizePath } from "obsidian";
 
 /**
  * obsidian.d.ts types its `moment` export as the bare module namespace, which
@@ -22,7 +22,7 @@ export function todayDate(): MomentDate {
 export function dailyNotePath(folder: string, date: MomentDate, format: string): string {
   const trimmed = folder.replace(/\/+$/, "");
   const name = `${date.format(format)}.md`;
-  return trimmed === "" ? name : `${trimmed}/${name}`;
+  return normalizePath(trimmed === "" ? name : `${trimmed}/${name}`);
 }
 
 /**

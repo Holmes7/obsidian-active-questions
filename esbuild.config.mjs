@@ -6,6 +6,10 @@ import { join } from "node:path";
 
 const production = process.argv[2] === "production";
 
+// Production builds land in the repo root, so main.js can be attached to a
+// GitHub release. Watch builds go straight into the vault for hot reload.
+// Real files there sync through iCloud to mobile; a symlink would not.
+
 // Build output goes straight into the vault's plugin folder. Real files there
 // sync through iCloud to mobile; a symlink would not.
 const vaultDir =
@@ -31,7 +35,7 @@ const context = await esbuild.context({
   logLevel: "info",
   sourcemap: production ? false : "inline",
   treeShaking: true,
-  outfile: join(vaultDir, "main.js"),
+  outfile: production ? "main.js" : join(vaultDir, "main.js"),
   minify: production,
   plugins: [
     {
@@ -39,6 +43,7 @@ const context = await esbuild.context({
       setup(build) {
         build.onEnd(async () => {
           await syncStaticFiles();
+          if (production) await copyFile("main.js", join(vaultDir, "main.js"));
         });
       },
     },
