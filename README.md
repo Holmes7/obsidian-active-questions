@@ -1,18 +1,11 @@
 # Active Questions
 
-Rate your daily effort with the "active questions" idea from Marshall Goldsmith's book _Triggers_, inside your Obsidian daily notes.
-
-Goldsmith's idea: passive questions ("Did I have a good day?") invite excuses. Active questions ("Did I do my best at exercise?") put you in charge, because you rate your effort, not your luck.
+An obsidian plugin implementing the "active questions" idea from Marshall Goldsmith's book _Triggers_, inside your Obsidian daily notes.
 
 This plugin asks your questions every day. You answer with one click on a 1-10 scale. Each answer is saved in the frontmatter of your daily note. A heatmap shows the history of every question.
 
-## Why you may like it
+The goal is to help you stay accountable about the things you care about. The heatmap will visually help you to notice the your destructive patterns early.
 
-- One click per answer. No forms, no popups, no external service.
-- Your answers are plain frontmatter in your own notes. Your data stays yours, and other tools can read it.
-- The heatmap shows streaks, gaps and trends per question, with a color band and average for the days shown.
-- It follows the core Daily notes plugin. Your folder and date format are prefilled from it.
-- Works on desktop and mobile.
 
 ## Screenshots
 
@@ -28,9 +21,7 @@ The settings tab:
 
 1. Enable the core Daily notes plugin.
 2. Open Settings → Active Questions and add your questions, for example "Did I do my best at exercise?".
-3. Paste these blocks into your daily note template:
-
-The questions block:
+3. Paste the questions block into your daily note template or any note you look at daily.
 
 ````markdown
 ```daily-questions
@@ -38,7 +29,6 @@ The questions block:
 ```
 ````
 
-The heatmap block:
 
 ````markdown
 ```daily-heatmap
