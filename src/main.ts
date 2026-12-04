@@ -11,6 +11,8 @@ import {
 } from "./data";
 import type { SettingsHost } from "./settings";
 import { ActiveQuestionsSettingTab } from "./settings";
+import { renderHeatmapBlock } from "./heatmapBlock";
+import { renderQuestionsBlock } from "./questionsBlock";
 
 export default class ActiveQuestionsPlugin extends Plugin implements SettingsHost {
   public override settings: ActiveQuestionsSettings = {
@@ -23,6 +25,12 @@ export default class ActiveQuestionsPlugin extends Plugin implements SettingsHos
   public override async onload(): Promise<void> {
     await this.loadSettings();
     this.addSettingTab(new ActiveQuestionsSettingTab(this.app, this));
+    this.registerMarkdownCodeBlockProcessor("daily-questions", (_source, el, ctx) => {
+      renderQuestionsBlock(el, this, ctx.sourcePath);
+    });
+    this.registerMarkdownCodeBlockProcessor("daily-heatmap", (_source, el, ctx) => {
+      renderHeatmapBlock(el, this, ctx.sourcePath);
+    });
   }
 
   public async saveSettings(): Promise<void> {

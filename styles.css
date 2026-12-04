@@ -57,3 +57,232 @@
 .aq-slider {
   width: 180px;
 }
+
+/* Active Questions - score color bands */
+
+body {
+  --aq-band-1: #e5484d;
+  --aq-band-2: #f76b15;
+  --aq-band-3: #ffb224;
+  --aq-band-4: #57ab5a;
+  --aq-band-5: #2ea043;
+}
+
+/* Active Questions - blocks */
+
+.aq-block {
+  margin: 0.2em 0;
+  padding: 0.25em 0.5em;
+}
+
+.aq-block-date {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.aq-block-empty {
+  color: var(--text-muted);
+  margin: 0.4em 0 0;
+}
+
+/* Score buttons */
+
+.aq-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.aq-question-text {
+  color: var(--text-normal);
+}
+
+.aq-questions .aq-question-text {
+  font-weight: 600;
+}
+
+.aq-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(3px, 1.8cqw, 6px);
+  container-type: inline-size;
+  margin-top: 4px;
+}
+
+/*
+ * Ranked above Obsidian's `button:not(.clickable-icon)`, whose background,
+ * input shadow and squircle corner-shape would otherwise paint through.
+ * `corner-shape: round` restores true circular corners: the app theme sets
+ * a superellipse (squircle) corner curve on every button, which at 50%
+ * radius reads as "squarish with circle borders".
+ */
+.aq-scores .aq-score {
+  flex: 0 0 auto;
+  width: min(30px, 8.2cqw);
+  height: min(30px, 8.2cqw);
+  padding: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: clamp(10px, 3.2cqw, 13px);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+/* Engines without container queries: fixed circles, wrapping is allowed. */
+@supports not (width: 1cqw) {
+  .aq-scores {
+    gap: 6px;
+  }
+
+  .aq-scores .aq-score {
+    width: 30px;
+    height: 30px;
+    font-size: var(--font-ui-smaller);
+  }
+}
+
+.aq-scores .aq-score:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  border-color: var(--background-modifier-border-hover);
+  color: var(--text-normal);
+}
+
+.aq-scores .aq-score:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.aq-scores .aq-score:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.aq-scores .aq-score.aq-active {
+  color: #fff;
+  border-color: transparent;
+}
+
+.aq-scores .aq-score.aq-active.aq-band-1 {
+  background: var(--aq-band-1);
+}
+
+.aq-scores .aq-score.aq-active.aq-band-2 {
+  background: var(--aq-band-2);
+}
+
+.aq-scores .aq-score.aq-active.aq-band-3 {
+  background: var(--aq-band-3);
+  color: #3f2d04;
+}
+
+.aq-scores .aq-score.aq-active.aq-band-4 {
+  background: var(--aq-band-4);
+}
+
+.aq-scores .aq-score.aq-active.aq-band-5 {
+  background: var(--aq-band-5);
+}
+
+/* Heatmap */
+
+.aq-heat-wrap {
+  container-type: inline-size;
+}
+
+.aq-heatmap {
+  display: flex;
+  flex-direction: column;
+  row-gap: clamp(2px, 0.5cqw, 5px);
+  margin-top: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+}
+
+.aq-heat-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(4px, 0.8cqw, 8px);
+  width: max-content;
+}
+
+.aq-heat-label {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: 0 0 var(--aq-label-w, 120px);
+  width: var(--aq-label-w, 120px);
+  max-width: 180px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+  font-size: var(--font-ui-medium);
+  background: var(--background-primary);
+  padding: 2px 2px 2px 0;
+}
+
+.aq-heat-boxes {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.6cqw, 4px);
+}
+
+.aq-heat-box {
+  flex: 0 0 auto;
+  width: clamp(11px, 2.8cqw, 16px);
+  height: clamp(11px, 2.8cqw, 16px);
+  border-radius: clamp(2px, 0.4cqw, 3px);
+  background: var(--background-modifier-border);
+}
+
+/* Engines without container queries: fixed desktop-size boxes. */
+@supports not (width: 1cqw) {
+  .aq-heat-row {
+    gap: 6px;
+  }
+
+  .aq-heat-boxes {
+    gap: 3px;
+  }
+
+  .aq-heat-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+  }
+}
+
+.aq-heat-box.aq-band-1 {
+  background: var(--aq-band-1);
+}
+
+.aq-heat-box.aq-band-2 {
+  background: var(--aq-band-2);
+}
+
+.aq-heat-box.aq-band-3 {
+  background: var(--aq-band-3);
+}
+
+.aq-heat-box.aq-band-4 {
+  background: var(--aq-band-4);
+}
+
+.aq-heat-box.aq-band-5 {
+  background: var(--aq-band-5);
+}
