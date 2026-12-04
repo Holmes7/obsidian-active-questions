@@ -22,10 +22,10 @@
     "builtin-modules": "^4.0.0",
     "esbuild": "^0.24.0",
     "eslint": "^10.15.0",
-    "obsidian": "latest",
+    "obsidian": "1.14.4",
     "prettier": "3.10.1",
     "typescript": "^5.7.0",
-    "typescript-eslint": "^8.73.0",
+    "typescript-eslint": "8.73.0",
     "vitest": "^3.2.7"
   }
 }
