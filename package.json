@@ -1,0 +1,31 @@
+{
+  "name": "active-questions",
+  "version": "0.1.0",
+  "description": "Daily self-rating questions with a per-question history heatmap.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
+    "format": "prettier --write .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "keywords": [
+    "obsidian",
+    "daily-notes",
+    "habit-tracking"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.10.0",
+    "builtin-modules": "^4.0.0",
+    "esbuild": "^0.24.0",
+    "eslint": "^10.15.0",
+    "obsidian": "latest",
+    "prettier": "3.10.1",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^3.2.7"
+  }
+}

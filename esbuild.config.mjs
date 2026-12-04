@@ -1,0 +1,53 @@
+import esbuild from "esbuild";
+import process from "process";
+import builtins from "builtin-modules";
+import { copyFile, mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+
+const production = process.argv[2] === "production";
+
+// Build output goes straight into the vault's plugin folder. Real files there
+// sync through iCloud to mobile; a symlink would not.
+const vaultDir =
+  process.env.ACTIVE_QUESTIONS_VAULT_DIR ??
+  "/path/to/vault/.obsidian/plugins/active-questions";
+
+// pjeby's Hot Reload only tracks plugin folders that hold a .git dir or a
+// .hotreload marker, so keep the marker next to the built files.
+async function syncStaticFiles() {
+  await mkdir(vaultDir, { recursive: true });
+  await copyFile("manifest.json", join(vaultDir, "manifest.json"));
+  await copyFile("styles.css", join(vaultDir, "styles.css"));
+  await writeFile(join(vaultDir, ".hotreload"), "", { flag: "wx" }).catch(() => undefined);
+}
+
+const context = await esbuild.context({
+  banner: { js: "/* Active Questions - bundled Obsidian plugin. */" },
+  entryPoints: ["src/main.ts"],
+  bundle: true,
+  external: ["obsidian", "electron", ...builtins],
+  format: "cjs",
+  target: "es2018",
+  logLevel: "info",
+  sourcemap: production ? false : "inline",
+  treeShaking: true,
+  outfile: join(vaultDir, "main.js"),
+  minify: production,
+  plugins: [
+    {
+      name: "sync-to-vault",
+      setup(build) {
+        build.onEnd(async () => {
+          await syncStaticFiles();
+        });
+      },
+    },
+  ],
+});
+
+if (production) {
+  await context.rebuild();
+  await context.dispose();
+} else {
+  await context.watch();
+}
