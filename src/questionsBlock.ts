@@ -16,7 +16,7 @@ interface BlockTarget {
  * The daily note the block answers for: the host note itself when it is a
  * daily note, otherwise the daily note for today.
  */
-function resolveTarget(app: App, host: SettingsHost, sourcePath: string): BlockTarget {
+export function resolveTarget(app: App, host: SettingsHost, sourcePath: string): BlockTarget {
   const { dateFormat, dailyNoteFolder } = host.settings;
   const noteDate = parseNoteDate(noteStem(sourcePath), dateFormat);
   if (noteDate !== null) {

@@ -7,7 +7,8 @@
     "dev": "node esbuild.config.mjs",
     "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
     "format": "prettier --write .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run",
+    "verify": "eslint src test && prettier --check . && npm test && npm run build"
   },
   "keywords": [
     "obsidian",
