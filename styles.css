@@ -200,6 +200,7 @@ body {
 /* Heatmap */
 
 .aq-heat-wrap {
+  position: relative;
   container-type: inline-size;
 }
 
@@ -285,4 +286,139 @@ body {
 
 .aq-heat-box.aq-band-5 {
   background: var(--aq-band-5);
+}
+
+/* Active Questions - heatmap polish */
+
+.aq-tooltip {
+  position: absolute;
+  z-index: 20;
+  transform: translate(-50%, -100%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--text-normal);
+  color: var(--background-primary);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.aq-heat-months-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 0.8cqw, 8px);
+  flex: none;
+  width: max-content;
+}
+
+.aq-heat-months {
+  align-items: flex-end;
+}
+
+.aq-heat-month-cell {
+  flex: 0 0 auto;
+  width: clamp(11px, 2.8cqw, 16px);
+  height: 14px;
+  color: var(--text-faint);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.aq-heat-box.aq-today {
+  outline: 1px solid var(--text-muted);
+  outline-offset: 1px;
+}
+
+.aq-heat-box.aq-heat-clickable {
+  cursor: pointer;
+}
+
+.aq-heat-box.aq-heat-clickable:hover {
+  filter: brightness(1.2);
+}
+
+.aq-heat-avg {
+  flex: 0 0 auto;
+  min-width: 30px;
+  text-align: right;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+
+.aq-heat-avg.aq-band-text-1 {
+  color: var(--aq-band-1);
+}
+
+.aq-heat-avg.aq-band-text-2 {
+  color: var(--aq-band-2);
+}
+
+.aq-heat-avg.aq-band-text-3 {
+  color: var(--aq-band-3);
+}
+
+.aq-heat-avg.aq-band-text-4 {
+  color: var(--aq-band-4);
+}
+
+.aq-heat-avg.aq-band-text-5 {
+  color: var(--aq-band-5);
+}
+
+.aq-heat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 6px;
+}
+
+.aq-heat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.aq-heat-swatch {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--background-modifier-border);
+}
+
+.aq-heat-swatch.aq-band-1 {
+  background: var(--aq-band-1);
+}
+
+.aq-heat-swatch.aq-band-2 {
+  background: var(--aq-band-2);
+}
+
+.aq-heat-swatch.aq-band-3 {
+  background: var(--aq-band-3);
+}
+
+.aq-heat-swatch.aq-band-4 {
+  background: var(--aq-band-4);
+}
+
+.aq-heat-swatch.aq-band-5 {
+  background: var(--aq-band-5);
+}
+
+/* Engines without container queries: fixed desktop-size month cells. */
+@supports not (width: 1cqw) {
+  .aq-heat-months-row {
+    gap: 6px;
+  }
+
+  .aq-heat-month-cell {
+    width: 16px;
+  }
 }

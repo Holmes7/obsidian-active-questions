@@ -36,6 +36,15 @@ export function parseNoteDate(stem: string, format: string): MomentDate | null {
   return parsed;
 }
 
+/** The dates a heatmap spans: oldest first, `end` last. */
+export function heatRange(end: MomentDate, days: number): MomentDate[] {
+  const range: MomentDate[] = [];
+  for (let offset = days - 1; offset >= 0; offset -= 1) {
+    range.push(end.clone().subtract(offset, "days"));
+  }
+  return range;
+}
+
 /** The filename without folder and extension, e.g. "2026-12-05". */
 export function noteStem(sourcePath: string): string {
   const base = sourcePath.split("/").pop() ?? sourcePath;
