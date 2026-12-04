@@ -65,7 +65,7 @@ function renderRow(
   today: MomentDate,
 ): HTMLElement {
   const row = heatmap.createEl("div", { cls: "aq-heat-row" });
-  const label = row.createEl("div", { cls: "aq-heat-label", text: question.text });
+  const label = row.createEl("div", { cls: "aq-heat-label", text: question.id });
   attachTooltip(label, wrap, question.text);
   const boxes = row.createEl("div", { cls: "aq-heat-boxes" });
   const cells = collectCells(host.app, host, question.id, range);
