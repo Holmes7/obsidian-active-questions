@@ -35,7 +35,6 @@ export class ActiveQuestionsSettingTab extends PluginSettingTab {
   private render(): void {
     const container = this.containerEl;
     container.empty();
-    new Setting(container).setName("Active Questions").setHeading();
     this.addQuestionsSection(container);
     addBasicsSection(container, this.host);
     this.focusPendingRow();
