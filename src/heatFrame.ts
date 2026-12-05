@@ -2,11 +2,11 @@ import type { MomentDate } from "./dates";
 
 /** Month labels above the rows, each at the first day of its month. */
 export function addMonthsRow(heatmap: HTMLElement, range: readonly MomentDate[]): void {
-  const row = heatmap.createEl("div", { cls: "aq-heat-months-row" });
-  row.createEl("div", { cls: "aq-heat-label", attr: { "aria-hidden": "true" } });
-  const cells = row.createEl("div", { cls: "aq-heat-boxes aq-heat-months" });
+  const row = heatmap.createDiv({ cls: "aq-heat-months-row" });
+  row.createDiv({ cls: "aq-heat-label", attr: { "aria-hidden": "true" } });
+  const cells = row.createDiv({ cls: "aq-heat-boxes aq-heat-months" });
   for (const date of range) {
-    cells.createEl("span", {
+    cells.createSpan({
       cls: "aq-heat-month-cell",
       text: date.date() === 1 ? date.format("MMM") : "",
     });
@@ -23,7 +23,7 @@ const LEGEND_BANDS: ReadonlyArray<{ band: string; label: string }> = [
 
 /** Color legend under the rows. */
 export function addLegend(wrap: HTMLElement): void {
-  const legend = wrap.createEl("div", { cls: "aq-heat-legend" });
+  const legend = wrap.createDiv({ cls: "aq-heat-legend" });
   for (const { band, label } of LEGEND_BANDS) {
     addLegendChip(legend, band, label);
   }
@@ -31,7 +31,7 @@ export function addLegend(wrap: HTMLElement): void {
 }
 
 function addLegendChip(legend: HTMLElement, band: string, label: string): void {
-  const chip = legend.createEl("span", { cls: "aq-heat-chip" });
-  chip.createEl("span", { cls: `aq-heat-swatch ${band}` });
-  chip.createEl("span", { cls: "aq-heat-chip-label", text: label });
+  const chip = legend.createSpan({ cls: "aq-heat-chip" });
+  chip.createSpan({ cls: `aq-heat-swatch ${band}` });
+  chip.createSpan({ cls: "aq-heat-chip-label", text: label });
 }

@@ -1,6 +1,6 @@
 import esbuild from "esbuild";
 import process from "process";
-import builtins from "builtin-modules";
+import { isBuiltin } from "node:module";
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -29,7 +29,7 @@ const context = await esbuild.context({
   banner: { js: "/* Active Questions - bundled Obsidian plugin. */" },
   entryPoints: ["src/main.ts"],
   bundle: true,
-  external: ["obsidian", "electron", ...builtins],
+  external: ["obsidian", "electron"],
   format: "cjs",
   target: "es2018",
   logLevel: "info",
@@ -38,6 +38,14 @@ const context = await esbuild.context({
   outfile: production ? "main.js" : join(vaultDir, "main.js"),
   minify: production,
   plugins: [
+    {
+      name: "node-builtins-external",
+      setup(build) {
+        build.onResolve({ filter: /.*/ }, (args) => {
+          if (isBuiltin(args.path)) return { path: args.path, external: true };
+        });
+      },
+    },
     {
       name: "sync-to-vault",
       setup(build) {

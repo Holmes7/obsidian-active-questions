@@ -21,7 +21,7 @@ export function attachTooltip(target: HTMLElement, layer: HTMLElement, text: str
 
 function showTip(target: HTMLElement, layer: HTMLElement, text: string): void {
   hideTip();
-  const tip = layer.createEl("div", { cls: "aq-tooltip", text });
+  const tip = layer.createDiv({ cls: "aq-tooltip", text });
   const targetRect = target.getBoundingClientRect();
   const layerRect = layer.getBoundingClientRect();
   const half = tip.offsetWidth / 2;

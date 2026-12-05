@@ -48,16 +48,6 @@
   font-size: var(--font-ui-smaller);
 }
 
-.aq-slider-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.aq-slider {
-  width: 180px;
-}
-
 /* Active Questions - score color bands */
 
 body {

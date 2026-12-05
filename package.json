@@ -1,6 +1,6 @@
 {
   "name": "active-questions",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Daily self-rating questions with a per-question history heatmap.",
   "main": "main.js",
   "scripts": {
@@ -8,7 +8,7 @@
     "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
     "format": "prettier --write .",
     "test": "vitest run",
-    "verify": "eslint src test && prettier --check . && npm test && npm run build"
+    "verify": "eslint . && prettier --check . && npm test && npm run build"
   },
   "keywords": [
     "obsidian",
@@ -20,9 +20,9 @@
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.10.0",
-    "builtin-modules": "^4.0.0",
     "esbuild": "^0.24.0",
     "eslint": "^10.15.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "moment": "2.31.0",
     "obsidian": "1.14.4",
     "prettier": "3.10.1",

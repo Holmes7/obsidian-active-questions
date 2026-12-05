@@ -55,9 +55,9 @@ function answerQuestion(
 }
 
 function renderQuestionRow(list: HTMLElement, host: SettingsHost, target: BlockTarget, question: Question): void {
-  const row = list.createEl("div", { cls: "aq-question" });
-  row.createEl("div", { cls: "aq-question-text", text: question.text });
-  const scores = row.createEl("div", { cls: "aq-scores" });
+  const row = list.createDiv({ cls: "aq-question" });
+  row.createDiv({ cls: "aq-question-text", text: question.text });
+  const scores = row.createDiv({ cls: "aq-scores" });
   const current = target.file === null ? null : readScore(host.app, target.file, question.id);
   const buttons: HTMLButtonElement[] = [];
   for (let score = 1; score <= 10; score += 1) {
@@ -101,7 +101,7 @@ export function renderQuestionsBlock(el: HTMLElement, host: SettingsHost, source
       text: `The daily note for ${target.date.format(host.settings.dateFormat)} does not exist yet. Create it first, then answer here.`,
     });
   }
-  const list = el.createEl("div", { cls: "aq-questions" });
+  const list = el.createDiv({ cls: "aq-questions" });
   for (const question of questions) {
     renderQuestionRow(list, host, target, question);
   }

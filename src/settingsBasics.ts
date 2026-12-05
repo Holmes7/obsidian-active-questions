@@ -11,21 +11,18 @@ export function addBasicsSection(container: HTMLElement, host: SettingsHost): vo
 
 function addHistoryLength(container: HTMLElement, host: SettingsHost): void {
   const settings = host.settings;
-  const setting = new Setting(container)
+  new Setting(container)
     .setName("Heatmap length")
-    .setDesc(`Days shown per question. Range ${String(HISTORY_MIN)}\u2013${String(HISTORY_MAX)}.`);
-  const row = setting.controlEl.createDiv("aq-slider-row");
-  const slider = row.createEl("input", { type: "range", cls: "aq-slider" });
-  slider.min = String(HISTORY_MIN);
-  slider.max = String(HISTORY_MAX);
-  slider.value = String(settings.historyLength);
-  const label = row.createSpan({ text: String(settings.historyLength) });
-  slider.addEventListener("input", () => {
-    const parsed = Number(slider.value);
-    settings.historyLength = Number.isNaN(parsed) ? settings.historyLength : parsed;
-    void host.saveSettings();
-    label.textContent = String(settings.historyLength);
-  });
+    .setDesc(`Days shown per question. Range ${String(HISTORY_MIN)}\u2013${String(HISTORY_MAX)}.`)
+    .addSlider((slider) =>
+      slider
+        .setLimits(HISTORY_MIN, HISTORY_MAX, 1)
+        .setValue(settings.historyLength)
+        .onChange((value) => {
+          settings.historyLength = value;
+          void host.saveSettings();
+        }),
+    );
 }
 
 function addDailyNoteFolder(container: HTMLElement, host: SettingsHost): void {

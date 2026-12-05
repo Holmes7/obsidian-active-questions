@@ -4,8 +4,7 @@ An obsidian plugin implementing the "active questions" idea from Marshall Goldsm
 
 This plugin asks your questions every day. You answer with one click on a 1-10 scale. Each answer is saved in the frontmatter of your daily note. A heatmap shows the history of every question.
 
-The goal is to help you stay accountable about the things you care about. The heatmap will visually help you to notice the your destructive patterns early.
-
+The goal is to help you stay accountable about the things you care about. The heatmap will visually help you to notice your destructive patterns early.
 
 ## Screenshots
 
@@ -28,7 +27,6 @@ The settings tab:
 
 ```
 ````
-
 
 ````markdown
 ```daily-heatmap

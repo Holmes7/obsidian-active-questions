@@ -34,7 +34,7 @@ function cellTooltip(cell: HeatCell): string {
 
 function renderBox(boxes: HTMLElement, wrap: HTMLElement, host: SettingsHost, cell: HeatCell, isToday: boolean): void {
   const band = cell.score === null ? "aq-heat-empty" : `aq-band-${String(scoreBand(cell.score))}`;
-  const box = boxes.createEl("div", { cls: `aq-heat-box ${band}` });
+  const box = boxes.createDiv({ cls: `aq-heat-box ${band}` });
   if (isToday) box.addClass("aq-today");
   attachTooltip(box, wrap, cellTooltip(cell));
   const file = cell.file;
@@ -51,7 +51,7 @@ function addAverage(row: HTMLElement, wrap: HTMLElement, cells: readonly HeatCel
   const scores = cells.flatMap((cell) => (cell.score === null ? [] : [cell.score]));
   const average = scores.length === 0 ? null : scores.reduce((sum, value) => sum + value, 0) / scores.length;
   const text = average === null ? "\u2013" : Number.isInteger(average) ? String(average) : average.toFixed(1);
-  const avg = row.createEl("span", { cls: "aq-heat-avg", text });
+  const avg = row.createSpan({ cls: "aq-heat-avg", text });
   if (average !== null) avg.addClass(`aq-band-text-${String(scoreBand(average))}`);
   attachTooltip(avg, wrap, "Average of the days shown");
 }
@@ -64,10 +64,10 @@ function renderRow(
   range: readonly MomentDate[],
   today: MomentDate,
 ): HTMLElement {
-  const row = heatmap.createEl("div", { cls: "aq-heat-row" });
-  const label = row.createEl("div", { cls: "aq-heat-label", text: question.id });
+  const row = heatmap.createDiv({ cls: "aq-heat-row" });
+  const label = row.createDiv({ cls: "aq-heat-label", text: question.id });
   attachTooltip(label, wrap, question.text);
-  const boxes = row.createEl("div", { cls: "aq-heat-boxes" });
+  const boxes = row.createDiv({ cls: "aq-heat-boxes" });
   const cells = collectCells(host.app, host, question.id, range);
   cells.forEach((cell) => {
     renderBox(boxes, wrap, host, cell, cell.date.isSame(today, "day"));
@@ -110,8 +110,8 @@ export function renderHeatmapBlock(el: HTMLElement, host: SettingsHost, sourcePa
   }
   const end = resolveBlockDate(sourcePath, host.settings.dateFormat);
   const range = heatRange(end, host.settings.historyLength);
-  const wrap = el.createEl("div", { cls: "aq-heat-wrap" });
-  const heatmap = wrap.createEl("div", { cls: "aq-heatmap" });
+  const wrap = el.createDiv({ cls: "aq-heat-wrap" });
+  const heatmap = wrap.createDiv({ cls: "aq-heatmap" });
   heatmap.addEventListener("scroll", hideTip, { passive: true });
   addMonthsRow(heatmap, range);
   const today = todayDate();
